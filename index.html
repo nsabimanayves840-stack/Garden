@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gardens – Grow With Nature</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#2d6a4f;
+  --secondary:#52b788;
+  --accent:#95d5b2;
+  --dark:#1b4332;
+  --light:#f1faee;
+  --white:#ffffff;
+  --text-dark:#212529;
+  --text-light:#6c757d;
+  --shadow:0 10px 30px rgba(0,0,0,.1);
+  --shadow-hover:0 15px 40px rgba(0,0,0,.15);
+  --radius:16px;
+  --transition:.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"]{
+  --primary:#52b788;
+  --secondary:#74c69d;
+  --accent:#95d5b2;
+  --dark:#d8f3dc;
+  --light:#1a1a1a;
+  --white:#2d2d2d;
+  --text-dark:#e9ecef;
+  --text-light:#adb5bd;
+  --shadow:0 10px 30px rgba(0,0,0,.4);
+  --shadow-hover:0 15px 40px rgba(0,0,0,.5);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+  background:var(--light);
+  color:var(--text-dark);
+  line-height:1.7;
+  scroll-behavior:smooth;
+  transition:background .3s, color .3s;
+}
+img{width:100%;display:block;border-radius:var(--radius);}
+a{text-decoration:none;}
+
+/* PAGE SYSTEM */
+.page{
+  display:none;
+}
+.page.active{
+  display:block;
+}
+
+/* HEADER */
+header{
+  position:sticky; 
+  top:0; 
+  z-index:1000;
+  background:var(--primary);
+  color:white;
+  padding:18px 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 4px 12px rgba(0,0,0,.1);
+  transition:background var(--transition);
+}
+header h1{
+  font-size:28px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  cursor:pointer;
+}
+.nav-container{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+nav{
+  display:flex;
+  gap:5px;
+}
+nav a{
+  color:white;
+  padding:8px 16px;
+  font-weight:600;
+  border-radius:8px;
+  transition:var(--transition);
+  position:relative;
+  cursor:pointer;
+}
+nav a:hover, nav a.active{
+  background:rgba(255,255,255,.15);
+}
+
+/* THEME TOGGLE */
+.theme-toggle{
+  background:rgba(255,255,255,.2);
+  border:none;
+  padding:10px;
+  border-radius:50%;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:var(--transition);
+  width:45px;
+  height:45px;
+}
+.theme-toggle:hover{
+  background:rgba(255,255,255,.3);
+  transform:rotate(20deg);
+}
+.theme-toggle svg{
+  width:24px;
+  height:24px;
+  fill:white;
+}
+
+/* MOBILE MENU */
+.menu-toggle{
+  display:none;
+  background:none;
+  border:none;
+  color:white;
+  font-size:28px;
+  cursor:pointer;
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  background:linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  text-align:center;
+  padding:180px 20px 120px;
+  color:white;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("https://images.unsplash.com/photo-1466692476868-aef1dfb1e735") center/cover;
+  opacity:.15;
+}
+.hero *{position:relative;}
+.hero h2{
+  font-size:clamp(36px,6vw,58px);
+  margin-bottom:20px;
+  animation:fadeInUp .8s ease;
+}
+.hero p{
+  max-width:650px;
+  margin:auto;
+  font-size:20px;
+  opacity:.95;
+  animation:fadeInUp 1s ease;
+}
+
+/* PAGE HERO */
+.page-hero{
+  position:relative;
+  background:linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  text-align:center;
+  padding:100px 20px 60px;
+  color:white;
+  overflow:hidden;
+}
+.page-hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("https://images.unsplash.com/photo-1466692476868-aef1dfb1e735") center/cover;
+  opacity:.15;
+}
+.page-hero *{position:relative;}
+.page-hero h2{
+  font-size:clamp(32px,5vw,48px);
+  margin-bottom:15px;
+}
+.page-hero p{
+  max-width:600px;
+  margin:auto;
+  font-size:18px;
+  opacity:.95;
+}
+
+.btn{
+  display:inline-block;
+  margin-top:35px;
+  padding:16px 40px;
+  background:white;
+  color:var(--primary);
+  border-radius:50px;
+  font-weight:700;
+  transition:var(--transition);
+  box-shadow:0 8px 20px rgba(0,0,0,.15);
+  animation:fadeInUp 1.2s ease;
+  cursor:pointer;
+}
+.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+
+/* SECTIONS */
+section{padding:100px 20px;}
+section h2{
+  text-align:center;
+  font-size:42px;
+  color:var(--primary);
+  margin-bottom:15px;
+}
+.section-subtitle{
+  text-align:center;
+  max-width:750px;
+  margin:0 auto 70px;
+  color:var(--text-light);
+  font-size:18px;
+}
+
+/* BOXES */
+.box-container{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:35px;
+}
+.card{
+  background:var(--white);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  transition:var(--transition);
+  position:relative;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:4px;
+  background:linear-gradient(90deg, var(--secondary), var(--accent));
+  transform:scaleX(0);
+  transition:var(--transition);
+}
+.card:hover::before{
+  transform:scaleX(1);
+}
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:var(--shadow-hover);
+}
+.card img{
+  height:220px;
+  object-fit:cover;
+  transition:var(--transition);
+}
+.card:hover img{
+  transform:scale(1.08);
+}
+.card-content{padding:25px;}
+.card h3{
+  color:var(--primary);
+  margin-bottom:12px;
+  font-size:22px;
+}
+.card p{
+  color:var(--text-light);
+  line-height:1.6;
+}
+.card-price{
+  margin-top:15px;
+  font-size:24px;
+  font-weight:700;
+  color:var(--secondary);
+}
+.card-badge{
+  position:absolute;
+  top:15px;
+  right:15px;
+  background:var(--secondary);
+  color:white;
+  padding:6px 14px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:600;
+}
+.card-features{
+  list-style:none;
+  margin-top:20px;
+  padding-top:20px;
+  border-top:1px solid #e0e0e0;
+}
+.card-features li{
+  color:var(--text-light);
+  padding:8px 0;
+  font-size:14px;
+}
+.card-btn{
+  display:block;
+  margin-top:20px;
+  padding:12px 24px;
+  background:var(--primary);
+  color:white;
+  text-align:center;
+  border-radius:8px;
+  font-weight:600;
+  transition:var(--transition);
+  cursor:pointer;
+}
+.card-btn:hover{
+  background:var(--dark);
+  transform:translateY(-2px);
+}
+
+/* FEATURES */
+.features-grid{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+.feature-item{
+  text-align:center;
+  padding:30px;
+  background:var(--white);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  transition:var(--transition);
+}
+.feature-item:hover{
+  transform:translateY(-5px);
+  box-shadow:var(--shadow-hover);
+}
+.feature-icon{
+  font-size:48px;
+  margin-bottom:20px;
+}
+.feature-item h3{
+  color:var(--primary);
+  margin-bottom:10px;
+  font-size:20px;
+}
+.feature-item p{
+  color:var(--text-light);
+}
+
+/* GALLERY */
+.gallery{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+.gallery-item{
+  position:relative;
+  overflow:hidden;
+  border-radius:var(--radius);
+  cursor:pointer;
+  height:280px;
+}
+.gallery-item img{
+  height:100%;
+  object-fit:cover;
+  transition:var(--transition);
+}
+.gallery-item:hover img{
+  transform:scale(1.15);
+}
+.gallery-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top, rgba(0,0,0,.7), transparent);
+  display:flex;
+  align-items:flex-end;
+  padding:20px;
+  opacity:0;
+  transition:var(--transition);
+}
+.gallery-item:hover .gallery-overlay{
+  opacity:1;
+}
+.gallery-overlay h4{
+  color:white;
+  font-size:18px;
+}
+
+/* TESTIMONIALS */
+.testimonials{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:35px;
+}
+.testimonial-card{
+  background:var(--white);
+  padding:35px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  transition:var(--transition);
+  position:relative;
+}
+.testimonial-card::before{
+  content:"❝";
+  position:absolute;
+  top:20px;
+  left:25px;
+  font-size:60px;
+  color:var(--accent);
+  opacity:.3;
+}
+.testimonial-card:hover{
+  transform:translateY(-5px);
+  box-shadow:var(--shadow-hover);
+}
+.testimonial-card p{
+  font-style:italic;
+  color:var(--text-light);
+  margin-bottom:20px;
+  position:relative;
+  z-index:1;
+}
+.testimonial-author{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+.testimonial-avatar{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  background:linear-gradient(135deg, var(--secondary), var(--accent));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-weight:700;
+  font-size:20px;
+}
+.testimonial-card h4{
+  color:var(--primary);
+  font-size:16px;
+}
+.testimonial-stars{
+  color:#ffc107;
+  font-size:14px;
+}
+
+/* STATS */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:40px;
+  text-align:center;
+  margin-top:50px;
+  max-width:1100px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.stat-item{
+  padding:30px;
+  background:var(--white);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  transition:var(--transition);
+}
+.stat-item:hover{
+  transform:translateY(-5px);
+}
+.stat-number{
+  font-size:48px;
+  font-weight:700;
+  background:linear-gradient(135deg, var(--secondary), var(--primary));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:10px;
+}
+.stat-label{
+  color:var(--text-light);
+  font-size:16px;
+}
+
+/* FAQ */
+.faq-container{
+  max-width:800px;
+  margin:auto;
+}
+.faq-item{
+  background:var(--white);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:25px;
+  margin-bottom:20px;
+  cursor:pointer;
+  transition:var(--transition);
+}
+.faq-item:hover{
+  box-shadow:var(--shadow-hover);
+}
+.faq-question{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:var(--primary);
+  font-weight:600;
+  font-size:18px;
+}
+.faq-icon{
+  font-size:24px;
+  transition:var(--transition);
+  color:var(--secondary);
+}
+.faq-item.active .faq-icon{
+  transform:rotate(180deg);
+}
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .4s ease;
+  color:var(--text-light);
+  padding-top:0;
+}
+.faq-item.active .faq-answer{
+  max-height:200px;
+  padding-top:15px;
+}
+
+/* NEWSLETTER */
+.newsletter{
+  max-width:600px;
+  margin:auto;
+  text-align:center;
+  padding:50px 30px;
+  background:linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius:var(--radius);
+  color:white;
+}
+.newsletter h3{
+  font-size:32px;
+  margin-bottom:15px;
+}
+.newsletter p{
+  margin-bottom:25px;
+  opacity:.95;
+}
+.newsletter-form{
+  display:flex;
+  gap:10px;
+  max-width:450px;
+  margin:auto;
+}
+.newsletter-form input{
+  flex:1;
+  padding:14px 20px;
+  border:none;
+  border-radius:50px;
+  font-size:16px;
+}
+.newsletter-form button{
+  padding:14px 30px;
+  background:white;
+  color:var(--primary);
+  border:none;
+  border-radius:50px;
+  font-weight:700;
+  cursor:pointer;
+  transition:var(--transition);
+}
+.newsletter-form button:hover{
+  transform:scale(1.05);
+  box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+/* CONTACT */
+.contact-form{
+  max-width:550px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+.contact-form input,
+.contact-form textarea{
+  padding:16px 20px;
+  border-radius:12px;
+  border:2px solid #e0e0e0;
+  font-size:16px;
+  background:var(--white);
+  color:var(--text-dark);
+  transition:var(--transition);
+}
+.contact-form input:focus,
+.contact-form textarea:focus{
+  outline:none;
+  border-color:var(--secondary);
+}
+.contact-form textarea{
+  resize:vertical;
+  min-height:150px;
+}
+.contact-form button{
+  padding:16px;
+  background:var(--primary);
+  color:white;
+  border:none;
+  border-radius:12px;
+  font-size:18px;
+  font-weight:700;
+  cursor:pointer;
+  transition:var(--transition);
+}
+.contact-form button:hover{
+  background:var(--dark);
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+#formMsg{
+  text-align:center;
+  font-weight:600;
+  padding:10px;
+  border-radius:8px;
+}
+
+/* BACK TO TOP */
+#topBtn{
+  position:fixed;
+  bottom:30px;
+  right:30px;
+  padding:15px 18px;
+  background:var(--primary);
+  color:white;
+  border:none;
+  border-radius:50%;
+  cursor:pointer;
+  display:none;
+  font-size:24px;
+  z-index:999;
+  box-shadow:var(--shadow);
+  transition:var(--transition);
+}
+#topBtn:hover{
+  background:var(--secondary);
+  transform:translateY(-3px);
+  box-shadow:var(--shadow-hover);
+}
+
+/* FOOTER */
+footer{
+  background:var(--primary);
+  color:white;
+  padding:60px 20px 30px;
+  margin-top:80px;
+}
+.footer-content{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:40px;
+  margin-bottom:40px;
+}
+.footer-section h3{
+  margin-bottom:20px;
+  font-size:20px;
+}
+.footer-section p,
+.footer-section a{
+  color:rgba(255,255,255,.8);
+  display:block;
+  margin-bottom:10px;
+  transition:var(--transition);
+}
+.footer-section a{
+  cursor:pointer;
+}
+.footer-section a:hover{
+  color:white;
+  padding-left:5px;
+}
+.social-links{
+  display:flex;
+  gap:15px;
+  margin-top:15px;
+}
+.social-links a{
+  width:40px;
+  height:40px;
+  background:rgba(255,255,255,.1);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:var(--transition);
+}
+.social-links a:hover{
+  background:var(--secondary);
+  transform:translateY(-3px);
+}
+.footer-bottom{
+  text-align:center;
+  padding-top:30px;
+  border-top:1px solid rgba(255,255,255,.1);
+  color:rgba(255,255,255,.7);
+}
+
+/* ANIMATIONS */
+@keyframes fadeInUp{
+  from{
+    opacity:0;
+    transform:translateY(30px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.fade-in{
+  animation:fadeInUp .6s ease;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  header{
+    flex-wrap:wrap;
+    gap:15px;
+  }
+  
+  .menu-toggle{
+    display:block;
+  }
+  
+  nav{
+    display:none;
+    width:100%;
+    flex-direction:column;
+    gap:0;
+  }
+  
+  nav.active{
+    display:flex;
+  }
+  
+  nav a{
+    padding:12px;
+    border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  
+  .hero, .page-hero{
+    padding:120px 20px 80px;
+  }
+  
+  section{
+    padding:60px 20px;
+  }
+  
+  .newsletter-form{
+    flex-direction:column;
+  }
+  
+  .newsletter-form button{
+    width:100%;
+  }
+  
+  .stats{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:480px){
+  section h2{
+    font-size:32px;
+  }
+  
+  .stats{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1 onclick="showPage('home')">🌿 Gardens</h1>
+  <div class="nav-container">
+    <nav id="mainNav">
+      <a onclick="showPage('home')" data-page="home" class="active">Home</a>
+      <a onclick="showPage('boxes')" data-page="boxes">Boxes</a>
+      <a onclick="showPage('advice')" data-page="advice">Advice</a>
+      <a onclick="showPage('gallery')" data-page="gallery">Gallery</a>
+      <a onclick="showPage('testimonials')" data-page="testimonials">Reviews</a>
+      <a onclick="showPage('faq')" data-page="faq">FAQ</a>
+      <a onclick="showPage('contact')" data-page="contact">Contact</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121zm2.121-14.85l1.414 1.415-2.121 2.121-1.414-1.414 2.121-2.121zM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414 2.121-2.121zM23 11v2h-3v-2h3zM4 11v2H1v-2h3z"/>
+      </svg>
+      <svg class="moon-icon" style="display:none;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M10 7a7 7 0 0 0 12 4.9v.1c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2h.1A6.979 6.979 0 0 0 10 7zm-6 5a8 8 0 0 0 15.062 3.762A9 9 0 0 1 8.238 4.938 7.999 7.999 0 0 0 4 12z"/>
+      </svg>
+    </button>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+  </div>
+</header>
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+  <section class="hero">
+    <h2>Grow Your Garden, Grow Your Joy</h2>
+    <p>Beautiful gardens start with the right tools, care, and expert guidance. Join thousands of happy gardeners.</p>
+    <a onclick="showPage('boxes')" class="btn">Explore Boxes</a>
+  </section>
+
+  <section id="features" style="background:var(--white);">
+    <h2>Why Choose Gardens?</h2>
+    <p class="section-subtitle">Everything you need to create and maintain a thriving garden ecosystem.</p>
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">🌱</div>
+        <h3>Organic Seeds</h3>
+        <p>100% organic, non-GMO seeds sourced from sustainable farms worldwide.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📦</div>
+        <h3>Monthly Delivery</h3>
+        <p>Fresh supplies delivered to your door every month, on schedule.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🌍</div>
+        <h3>Eco-Friendly</h3>
+        <p>Plastic-free packaging and carbon-neutral shipping on all orders.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">💡</div>
+        <h3>Expert Guidance</h3>
+        <p>Access to gardening experts and comprehensive growing guides.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="stats" style="background:var(--light);">
+    <h2>Our Growing Impact</h2>
+    <p class="section-subtitle">Together, we're creating a greener, more sustainable world.</p>
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-number">15K+</div>
+        <div class="stat-label">Happy Gardeners</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Seed Varieties</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">52</div>
+        <div class="stat-label">Weekly Deliveries</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">20K+</div>
+        <div class="stat-label">Trees Planted</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- BOXES PAGE -->
+<div id="boxes" class="page">
+  <section class="page-hero">
+    <h2>Our Gardening Boxes</h2>
+    <p>Carefully curated boxes to support every stage of your gardening journey</p>
+  </section>
+
+  <section id="boxes-section">
+    <div class="box-container">
+      <div class="card">
+        <div class="card-badge">Popular</div>
+        <img src="./Screenshot 2026-02-08 193402.png" alt="Oddbox">
+        <div class="card-content">
+          <h3>Oddbox</h3>
+          <p>Wonky vegetables, weekly deliveries, exclusive blog access and seasonal seeds to grow your own.</p>
+          <div class="card-price">$29/month</div>
+          <ul class="card-features">
+            <li>✓ Weekly fresh vegetable delivery</li>
+            <li>✓ Seasonal seed packets</li>
+            <li>✓ Access to gardening blog</li>
+            <li>✓ Recipe ideas included</li>
+          </ul>
+          <a onclick="showPage('contact')" class="card-btn">Subscribe Now</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="./Screenshot 2026-02-08 192457.png" alt="Flourish">
+        <div class="card-content">
+          <h3>Flourish</h3>
+          <p>Premium seeds, propagation trays, designer watering can and handmade organic soap for home growers.</p>
+          <div class="card-price">$45/month</div>
+          <ul class="card-features">
+            <li>✓ Premium organic seeds</li>
+            <li>✓ Professional tools included</li>
+            <li>✓ Designer watering can</li>
+            <li>✓ Handmade organic soap</li>
+          </ul>
+          <a onclick="showPage('contact')" class="card-btn">Subscribe Now</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-badge">Eco</div>
+        <img src="./Screenshot 2026-02-07 115717.png" alt="Cottage">
+        <div class="card-content">
+          <h3>Cottage</h3>
+          <p>Wildflower seeds, educational fact cards, bamboo seed markers and biodegradable garden twine.</p>
+          <div class="card-price">$35/month</div>
+          <ul class="card-features">
+            <li>✓ Native wildflower seeds</li>
+            <li>✓ Educational fact cards</li>
+            <li>✓ Eco-friendly materials</li>
+            <li>✓ Support local pollinators</li>
+          </ul>
+          <a onclick="showPage('contact')" class="card-btn">Subscribe Now</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="./Screenshot 2026-02-08 191626.png" alt="Custom Boxes">
+        <div class="card-content">
+          <h3>Custom Boxes</h3>
+          <p>Personalized corporate gifts and custom subscriptions tailored perfectly to your unique needs.</p>
+          <div class="card-price">Custom</div>
+          <ul class="card-features">
+            <li>✓ Fully customizable</li>
+            <li>✓ Corporate gifting options</li>
+            <li>✓ Bulk pricing available</li>
+            <li>✓ Dedicated support</li>
+          </ul>
+          <a onclick="showPage('contact')" class="card-btn">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ADVICE PAGE -->
+<div id="advice" class="page">
+  <section class="page-hero">
+    <h2>Gardening Advice</h2>
+    <p>Seasonal tips and expert inspiration to help your garden thrive all year round</p>
+  </section>
+
+  <section id="advice-section" style="background:var(--light);">
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6" alt="Planting tips">
+        <div class="gallery-overlay"><h4>Spring Planting Guide</h4></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1471193945509-9ad0617afabf" alt="Soil care">
+        <div class="gallery-overlay"><h4>Soil Health Basics</h4></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1461354464878-ad92f492a5a0" alt="Watering techniques">
+        <div class="gallery-overlay"><h4>Water Management</h4></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1502740479091-635887520276" alt="Pest control">
+        <div class="gallery-overlay"><h4>Natural Pest Control</h4></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b" alt="Composting">
+        <div class="gallery-overlay"><h4>Composting Essentials</h4></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2" alt="Container gardening">
+        <div class="gallery-overlay"><h4>Container Gardening</h4></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8" alt="Winter prep">
+        <div class="gallery-overlay"><h4>Winter Preparation</h4></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399" alt="Pollinator gardens">
+        <div class="gallery-overlay"><h4>Pollinator Gardens</h4></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- GALLERY PAGE -->
+<div id="gallery" class="page">
+  <section class="page-hero">
+    <h2>Garden Inspiration</h2>
+    <p>Explore beautiful spaces created by our passionate gardening community</p>
+  </section>
+
+  <section id="gallery-section">
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="./Screenshot 2026-02-07 115008.png" alt="Garden 1">
+        <div class="gallery-overlay"><h4>Urban Balcony</h4></div>
+      </div>
+      <div class="gallery-item">
+        <img src="./Screenshot 2026-02-07 115121.png" alt="Garden 2">
+        <div class="gallery-overlay"><h4>Cottage Garden</h4></div>
+      </div>
+      <div class="gallery-item">
+        <img src="./Screenshot 2026-02-07 115351.png" alt="Garden 3">
+        <div class="gallery-overlay"><h4>Vegetable Patch</h4></div>
+      </div>
+      <div class="gallery-item">
+        <img src="./Screenshot 2026-02-07 115538.png" alt="Garden 4">
+        <div class="gallery-overlay"><h4>Herb Garden</h4></div>
+      </div>
+      <div class="gallery-item">
+        <img src="./Screenshot 2026-02-08 194239.png" alt="Garden 5">
+        <div class="gallery-overlay"><h4>Rose Garden</h4></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735" alt="Garden 6">
+        <div class="gallery-overlay"><h4>Wildflower Meadow</h4></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399" alt="Garden 7">
+        <div class="gallery-overlay"><h4>Mountain Garden</h4></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae" alt="Garden 8">
+        <div class="gallery-overlay"><h4>Zen Garden</h4></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1592150621744-aca64f48394a" alt="Garden 9">
+        <div class="gallery-overlay"><h4>Kitchen Garden</h4></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1506806732259-39c2d0268443" alt="Garden 10">
+        <div class="gallery-overlay"><h4>Flowering Vines</h4></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2" alt="Garden 11">
+        <div class="gallery-overlay"><h4>Container Plants</h4></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1471193945509-9ad0617afabf" alt="Garden 12">
+        <div class="gallery-overlay"><h4>Tropical Paradise</h4></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- TESTIMONIALS PAGE -->
+<div id="testimonials" class="page">
+  <section class="page-hero">
+    <h2>What Our Gardeners Say</h2>
+    <p>Real stories from our growing community of garden enthusiasts</p>
+  </section>
+
+  <section id="testimonials-section" style="background:var(--light);">
+    <div class="testimonials">
+      <div class="testimonial-card">
+        <p>"Gardens completely transformed my tiny balcony into a lush oasis! The Flourish box gave me everything I needed to start, and the results have been incredible."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">S</div>
+          <div>
+            <h4>Sarah Johnson</h4>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p>"The Cottage box is my favorite! Every month brings new wildflower varieties, and the educational cards have taught me so much about native plants and pollinators."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">E</div>
+          <div>
+            <h4>Emma Clarke</h4>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p>"I've learned something new with every delivery. The quality of seeds and tools is outstanding, and customer support is always helpful and friendly."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">K</div>
+          <div>
+            <h4>Klaus Mueller</h4>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p>"As a beginner gardener, I was nervous about starting. The Oddbox subscription made it so easy! The fresh vegetables are delicious and I'm now growing my own from their seeds."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">M</div>
+          <div>
+            <h4>Maria Garcia</h4>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p>"The custom box option was perfect for our office! We created a beautiful rooftop garden and our team loves taking care of it together. Great team-building activity."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">J</div>
+          <div>
+            <h4>James Wilson</h4>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p>"I appreciate the eco-friendly packaging and the commitment to sustainability. It feels good knowing my hobby is helping the planet, not harming it."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">L</div>
+          <div>
+            <h4>Lily Chen</h4>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FAQ PAGE -->
+<div id="faq" class="page">
+  <section class="page-hero">
+    <h2>Frequently Asked Questions</h2>
+    <p>Everything you need to know about our gardening boxes and services</p>
+  </section>
+
+  <section id="faq-section">
+    <div class="faq-container">
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Can I pause or cancel my subscription?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">Yes! You can pause or cancel your subscription anytime from your account dashboard. No long-term commitments required.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Do you ship internationally?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">Currently we ship to Europe, Asia, Australia, and New Zealand. We're working on expanding to more regions soon!</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>What if my box arrives damaged?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">Contact us within 48 hours with photos and we'll send a replacement box absolutely free. Customer satisfaction is our priority.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Are the seeds organic?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">Yes! All our seeds are 100% organic, non-GMO, and sourced from certified sustainable farms around the world.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Can I customize my box contents?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">Our Custom Boxes option allows you to personalize your selection. Contact our team to create a box tailored to your needs.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>How often will I receive my box?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">Most subscriptions are monthly, with deliveries scheduled on the same day each month. You can adjust the frequency in your account settings.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>What payment methods do you accept?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">We accept all major credit cards, PayPal, and Apple Pay. All transactions are secure and encrypted.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Do you offer gift subscriptions?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">Yes! Gift subscriptions are available for 3, 6, or 12 months. Perfect for the gardener in your life!</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="contact" class="page">
+  <section class="page-hero">
+    <h2>Get In Touch</h2>
+    <p>Have questions? We'd love to hear from you</p>
+  </section>
+
+  <section id="contact-section">
+    <p class="section-subtitle">Send us a message and we'll respond within 24 hours.</p>
+    <form class="contact-form" onsubmit="return validateForm()">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+      <div id="formMsg"></div>
+    </form>
+  </section>
+
+  <section style="background:var(--white); padding:80px 20px;">
+    <h2>Other Ways to Reach Us</h2>
+    <div class="features-grid" style="margin-top:50px;">
+      <div class="feature-item">
+        <div class="feature-icon">📧</div>
+        <h3>Email</h3>
+        <p>hello@gardens.com</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📞</div>
+        <h3>Phone</h3>
+        <p>+1 (555) 123-4567</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📍</div>
+        <h3>Address</h3>
+        <p>123 Green Street<br>Garden City</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">⏰</div>
+        <h3>Hours</h3>
+        <p>Mon-Fri: 9AM-6PM<br>Sat-Sun: 10AM-4PM</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<button id="topBtn" onclick="scrollTop()" aria-label="Back to top">↑</button>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>🌿 Gardens</h3>
+      <p>Growing a greener world, one garden at a time. Join our community of passionate gardeners.</p>
+      <div class="social-links">
+        <a href="#" aria-label="Facebook">📘</a>
+        <a href="#" aria-label="Instagram">📷</a>
+        <a href="#" aria-label="Twitter">🐦</a>
+        <a href="#" aria-label="Pinterest">📌</a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <a onclick="showPage('boxes')">Our Boxes</a>
+      <a onclick="showPage('advice')">Gardening Tips</a>
+      <a onclick="showPage('gallery')">Inspiration</a>
+      <a onclick="showPage('faq')">FAQ</a>
+    </div>
+    <div class="footer-section">
+      <h3>Support</h3>
+      <a onclick="showPage('contact')">Contact Us</a>
+      <a href="#">Shipping Info</a>
+      <a href="#">Return Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+    <div class="footer-section">
+      <h3>Contact</h3>
+      <p>📧 hello@gardens.com</p>
+      <p>📞 +1 (555) 123-4567</p>
+      <p>📍 123 Green Street, Garden City</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Gardens | Growing a greener world 🌍 | All rights reserved
+  </div>
+</footer>
+
+<script>
+// PAGE NAVIGATION SYSTEM
+function showPage(pageName) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+  
+  // Show selected page
+  document.getElementById(pageName).classList.add('active');
+  
+  // Update navigation active state
+  document.querySelectorAll('nav a').forEach(link => {
+    link.classList.remove('active');
+  });
+  document.querySelector(`nav a[data-page="${pageName}"]`).classList.add('active');
+  
+  // Close mobile menu if open
+  const mainNav = document.getElementById('mainNav');
+  const menuToggle = document.getElementById('menuToggle');
+  mainNav.classList.remove('active');
+  menuToggle.textContent = '☰';
+  
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// THEME TOGGLE
+const themeToggle = document.getElementById('themeToggle');
+const sunIcon = document.querySelector('.sun-icon');
+const moonIcon = document.querySelector('.moon-icon');
+const currentTheme = localStorage.getItem('theme') || 'light';
+
+if (currentTheme === 'dark') {
+  document.documentElement.setAttribute('data-theme', 'dark');
+  sunIcon.style.display = 'none';
+  moonIcon.style.display = 'block';
+}
+
+themeToggle.addEventListener('click', () => {
+  const theme = document.documentElement.getAttribute('data-theme');
+  if (theme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'light');
+    localStorage.setItem('theme', 'light');
+    sunIcon.style.display = 'block';
+    moonIcon.style.display = 'none';
+  } else {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    localStorage.setItem('theme', 'dark');
+    sunIcon.style.display = 'none';
+    moonIcon.style.display = 'block';
+  }
+});
+
+// MOBILE MENU
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+
+menuToggle.addEventListener('click', () => {
+  mainNav.classList.toggle('active');
+  menuToggle.textContent = mainNav.classList.contains('active') ? '✕' : '☰';
+});
+
+// FORM VALIDATION
+function validateForm() {
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("message").value.trim();
+  const msg = document.getElementById("formMsg");
+  
+  if (name.length < 2) {
+    msg.style.color = "#ef5350";
+    msg.style.background = "#ffebee";
+    msg.style.padding = "12px";
+    msg.style.borderRadius = "8px";
+    msg.textContent = "Please enter a valid name (at least 2 characters).";
+    return false;
+  }
+  
+  if (!email.includes("@") || !email.includes(".")) {
+    msg.style.color = "#ef5350";
+    msg.style.background = "#ffebee";
+    msg.style.padding = "12px";
+    msg.style.borderRadius = "8px";
+    msg.textContent = "Please enter a valid email address.";
+    return false;
+  }
+  
+  if (message.length < 10) {
+    msg.style.color = "#ef5350";
+    msg.style.background = "#ffebee";
+    msg.style.padding = "12px";
+    msg.style.borderRadius = "8px";
+    msg.textContent = "Message must be at least 10 characters long.";
+    return false;
+  }
+  
+  msg.style.color = "#2e7d32";
+  msg.style.background = "#e8f5e9";
+  msg.style.padding = "12px";
+  msg.style.borderRadius = "8px";
+  msg.textContent = "✓ Message sent successfully! We'll get back to you soon.";
+  
+  // Clear form
+  setTimeout(() => {
+    document.getElementById("name").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("message").value = "";
+    msg.textContent = "";
+    msg.style.background = "transparent";
+  }, 3000);
+  
+  return false;
+}
+
+// FAQ ACCORDION
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const isActive = item.classList.contains('active');
+    
+    // Close all FAQ items
+    document.querySelectorAll('.faq-item').forEach(faq => {
+      faq.classList.remove('active');
+    });
+    
+    // Open clicked item if it wasn't active
+    if (!isActive) {
+      item.classList.add('active');
+    }
+  });
+});
+
+// BACK TO TOP BUTTON
+window.onscroll = function() {
+  const topBtn = document.getElementById('topBtn');
+  if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+    topBtn.style.display = "block";
+  } else {
+    topBtn.style.display = "none";
+  }
+};
+
+function scrollTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// SCROLL ANIMATIONS
+const observerOptions = {
+  threshold: 0.1,
+  rootMargin: '0px 0px -100px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('fade-in');
+    }
+  });
+}, observerOptions);
+
+// Observe elements
+document.querySelectorAll('.card, .feature-item, .testimonial-card, .stat-item, .gallery-item').forEach(el => {
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
